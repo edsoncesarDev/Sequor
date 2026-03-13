@@ -1,13 +1,14 @@
 using Sequor.Infrastructure.DependencyInjectionExtension;
+using Sequor.Infrastructure.Migrations;
+using Sequor.Infrastructure.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddInfrastructure(builder.Configuration);
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
 builder.Services.AddOpenApi();
+
+await builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
@@ -23,4 +24,17 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.Run();
+MigrateDataBase();
+
+await app.RunAsync();
+
+void MigrateDataBase()
+{
+    //if (builder.Configuration.IsUnitTestEnvironment())
+    //    return;
+
+    var connectionString = builder.Configuration.ConnectionString();
+    var serviceScope = app.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
+
+    DataBaseMigration.Migrate(connectionString, serviceScope.ServiceProvider);
+}

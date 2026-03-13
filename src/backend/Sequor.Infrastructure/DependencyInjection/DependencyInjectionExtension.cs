@@ -2,7 +2,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Sequor.Infrastructure.Context;
+using Sequor.Infrastructure.DataAccess.Context;
+using Sequor.Infrastructure.DataAccess.Docker;
 using Sequor.Infrastructure.Extensions;
 using System.Reflection;
 
@@ -10,20 +11,19 @@ namespace Sequor.Infrastructure.DependencyInjectionExtension;
 
 public static class DependencyInjectionExtension
 {
-    public static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    public static async Task AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        //if (configuration.IsUnitTestEnvironment())
-        //    return;
-
+        await AddContainer(configuration);
         AddDbContext(services, configuration);
         AddFluentMigrator(services, configuration);
     }
 
+    private static async Task AddContainer(IConfiguration configuration)
+        => await SqlContainer.StartAsync(configuration);
+
     private static void AddDbContext(IServiceCollection services, IConfiguration configuration)
-    {
-        services.AddDbContext<AppDbContext>(options =>
+        => services.AddDbContext<AppDbContext>(options =>
             options.UseSqlServer(configuration.ConnectionString()));
-    }
 
     private static void AddFluentMigrator(IServiceCollection services, IConfiguration configuration)
     {

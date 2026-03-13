@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Sequor.Domain.Entities;
 
-namespace Sequor.Infrastructure.Context;
+namespace Sequor.Infrastructure.DataAccess.Context;
 
 public class AppDbContext : DbContext
 {
