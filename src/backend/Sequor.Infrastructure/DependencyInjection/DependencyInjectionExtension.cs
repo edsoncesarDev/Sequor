@@ -2,8 +2,10 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Sequor.Domain.Repositories.Order;
 using Sequor.Infrastructure.DataAccess.Context;
 using Sequor.Infrastructure.DataAccess.Docker;
+using Sequor.Infrastructure.DataAccess.Repositories;
 using Sequor.Infrastructure.Extensions;
 using System.Reflection;
 
@@ -16,6 +18,7 @@ public static class DependencyInjectionExtension
         await AddContainer(configuration);
         AddDbContext(services, configuration);
         AddFluentMigrator(services, configuration);
+        AddRepositories(services);
     }
 
     private static async Task AddContainer(IConfiguration configuration)
@@ -36,5 +39,10 @@ public static class DependencyInjectionExtension
             .WithGlobalConnectionString(connectionString)
             .ScanIn(Assembly.Load("Sequor.Infrastructure")).For.All();
         });
+    }
+
+    private static void AddRepositories(IServiceCollection services)
+    {
+        services.AddScoped<IReadOnlyOrder, OrderRepository>();
     }
 }
