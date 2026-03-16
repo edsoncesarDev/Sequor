@@ -16,4 +16,9 @@ public class ProductionRepository : IProductionReadOnlyRepository, IProductionWr
 
     public async Task<IList<Domain.Entities.Production>> GetAllAsync()
         => await _context.Productions.AsNoTracking().OrderByDescending(p => p.Date).ToListAsync();
+
+    public async Task<decimal> GetTotalQuantityByOrderCodeAsync(string orderCode)
+        => await _context.Productions.AsNoTracking()
+            .Where(p => p.OrderCode == orderCode)
+            .SumAsync(p => p.Quantity);
 }

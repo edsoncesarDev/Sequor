@@ -3,6 +3,7 @@ using Sequor.Communication.Responses.Order;
 using Sequor.Domain.Dtos;
 using Sequor.Domain.Entities;
 using Sequor.Domain.Repositories.Order;
+using Sequor.Domain.Repositories.Production;
 using Sequor.Domain.Repositories.User;
 using Sequor.Domain.ValueObjects;
 using Sequor.Exceptions;
@@ -13,13 +14,16 @@ public class RegisterProductionValidator : IRegisterProductionValidator
 {
     private readonly IUserReadOnlyRepository _userRepository;
     private readonly IOrderReadOnlyRepository _orderRepository;
+    private readonly IProductionReadOnlyRepository _productionRepository;
 
     public RegisterProductionValidator(
         IUserReadOnlyRepository userRepository,
-        IOrderReadOnlyRepository orderRepository)
+        IOrderReadOnlyRepository orderRepository,
+        IProductionReadOnlyRepository productionRepository)
     {
         _userRepository = userRepository;
         _orderRepository = orderRepository;
+        _productionRepository = productionRepository;
     }
 
     public async Task<ResponseRegisteredProductionJson?> Validate(RequestSetProductionJson request)
@@ -36,7 +40,7 @@ public class RegisterProductionValidator : IRegisterProductionValidator
         if (order is null)
             return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.ORDER_NOT_REGISTERED);
 
-        var quantityError = ValidateQuantity(request, order);
+        var quantityError = await ValidateQuantity(request, order);
         if (quantityError is not null)
             return quantityError;
 
@@ -49,7 +53,8 @@ public class RegisterProductionValidator : IRegisterProductionValidator
 
     private static ResponseRegisteredProductionJson? ValidateProductionDateTime(RequestSetProductionJson request, User user)
     {
-        var productionDateTime = DateTime.Parse($"{request.ProductionDate} {request.ProductionTime}");
+        if (!DateTime.TryParse($"{request.ProductionDate} {request.ProductionTime}", out var productionDateTime))
+            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.POINTING_DATA_INVALID);
 
         if (productionDateTime < user.InitialDate || (user.EndDate.HasValue && productionDateTime > user.EndDate.Value))
             return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.POINTING_DATA_INVALID);
@@ -57,10 +62,15 @@ public class RegisterProductionValidator : IRegisterProductionValidator
         return null;
     }
 
-    private static ResponseRegisteredProductionJson? ValidateQuantity(RequestSetProductionJson request, OrderDto order)
+    private async Task<ResponseRegisteredProductionJson?> ValidateQuantity(RequestSetProductionJson request, OrderDto order)
     {
-        if (request.Quantity <= 0 || request.Quantity > order.Quantity)
+        if (request.Quantity <= 0)
             return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.QUANTITY_INVALID);
+
+        var totalProduced = await _productionRepository.GetTotalQuantityByOrderCodeAsync(request.Order);
+
+        if (totalProduced + request.Quantity > order.Quantity)
+            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.QUANTITY_PRODUCED_INVALID);
 
         return null;
     }

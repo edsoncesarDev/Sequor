@@ -106,6 +106,15 @@ namespace Sequor.Exceptions {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Falha no apontamento - Quantidade informada excede a quantidade disponível da ordem..
+        /// </summary>
+        public static string QUANTITY_PRODUCED_INVALID {
+            get {
+                return ResourceManager.GetString("QUANTITY_PRODUCED_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Falha no apontamento - Usuário não cadastrado!.
         /// </summary>
         public static string USER_NOT_REGISTERED {

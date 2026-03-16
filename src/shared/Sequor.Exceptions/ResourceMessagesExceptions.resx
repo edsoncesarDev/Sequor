@@ -132,6 +132,9 @@
   <data name="QUANTITY_INVALID" xml:space="preserve">
     <value>Falha no apontamento - A quantidade deve ser maior que 0 e menor ou igual a quantidade da Ordem selecionada.</value>
   </data>
+  <data name="QUANTITY_PRODUCED_INVALID" xml:space="preserve">
+    <value>Falha no apontamento - Quantidade informada excede a quantidade disponível da ordem.</value>
+  </data>
   <data name="USER_NOT_REGISTERED" xml:space="preserve">
     <value>Falha no apontamento - Usuário não cadastrado!</value>
   </data>
