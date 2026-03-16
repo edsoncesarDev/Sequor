@@ -1,9 +1,10 @@
-﻿using Sequor.Domain.Repositories.Production;
+﻿using Microsoft.EntityFrameworkCore;
+using Sequor.Domain.Repositories.Production;
 using Sequor.Infrastructure.DataAccess.Context;
 
 namespace Sequor.Infrastructure.DataAccess.Repositories.Production;
 
-public class ProductionRepository : IProductionWriteOnlyRepository
+public class ProductionRepository : IProductionReadOnlyRepository, IProductionWriteOnlyRepository
 {
     private readonly AppDbContext _context;
 
@@ -12,4 +13,7 @@ public class ProductionRepository : IProductionWriteOnlyRepository
 
     public async Task Add(Domain.Entities.Production production)
         => await _context.Productions.AddAsync(production);
+
+    public async Task<IList<Domain.Entities.Production>> GetAllAsync()
+        => await _context.Productions.AsNoTracking().OrderByDescending(p => p.Date).ToListAsync();
 }

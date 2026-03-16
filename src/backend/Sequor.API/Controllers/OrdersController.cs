@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Sequor.Application.UseCases.Order.Get;
+using Sequor.Application.UseCases.Order.GetProduction;
 using Sequor.Application.UseCases.Order.SetProduction;
 using Sequor.Communication.Requests.Order;
 using Sequor.Communication.Responses.Order;
@@ -20,14 +21,26 @@ public class OrdersController : SequorBaseController
             : NoContent();
     }
 
+    [HttpGet("GetProductions")]
+    [ProducesResponseType(typeof(ResponseProductionsJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> GetProductions([FromServices] IGetProductions useCase)
+    {
+        var response = await useCase.Execute();
+
+        return response.Productions.Any()
+            ? Ok(response)
+            : NoContent();
+    }
+
     [HttpPost("SetProduction")]
-    [ProducesResponseType(typeof(ResponseRegisteredProductionJson), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ResponseRegisteredProductionJson), StatusCodes.Status200OK)]
     public async Task<IActionResult> SetProduction(
         [FromServices] IRegisterProduction useCase,
         [FromBody] RequestSetProductionJson request)
     {
         var response = await useCase.Execute(request);
 
-        return Created(string.Empty, response);
+        return Ok(response);
     }
 }

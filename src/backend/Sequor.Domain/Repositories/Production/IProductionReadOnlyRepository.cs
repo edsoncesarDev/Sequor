@@ -2,4 +2,5 @@
 
 public interface IProductionReadOnlyRepository
 {
+    Task<IList<Domain.Entities.Production>> GetAllAsync();
 }

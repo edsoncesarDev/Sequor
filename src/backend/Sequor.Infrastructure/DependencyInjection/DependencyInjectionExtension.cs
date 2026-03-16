@@ -53,5 +53,6 @@ public static class DependencyInjectionExtension
         services.AddScoped<IUserReadOnlyRepository, UserRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<IProductionWriteOnlyRepository, ProductionRepository>();
+        services.AddScoped<IProductionReadOnlyRepository, ProductionRepository>();
     }
 }
