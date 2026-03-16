@@ -27,6 +27,7 @@ public class OrdersController : SequorBaseController
         [FromBody] RequestSetProductionJson request)
     {
         var response = await useCase.Execute(request);
+
         return Created(string.Empty, response);
     }
 }

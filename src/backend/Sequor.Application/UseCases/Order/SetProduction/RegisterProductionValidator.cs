@@ -1,0 +1,86 @@
+using Sequor.Communication.Requests.Order;
+using Sequor.Communication.Responses.Order;
+using Sequor.Domain.Dtos;
+using Sequor.Domain.Entities;
+using Sequor.Domain.Repositories.Order;
+using Sequor.Domain.Repositories.User;
+using Sequor.Domain.ValueObjects;
+using Sequor.Exceptions;
+
+namespace Sequor.Application.UseCases.Order.SetProduction;
+
+public class RegisterProductionValidator : IRegisterProductionValidator
+{
+    private readonly IUserReadOnlyRepository _userRepository;
+    private readonly IOrderReadOnlyRepository _orderRepository;
+
+    public RegisterProductionValidator(
+        IUserReadOnlyRepository userRepository,
+        IOrderReadOnlyRepository orderRepository)
+    {
+        _userRepository = userRepository;
+        _orderRepository = orderRepository;
+    }
+
+    public async Task<ResponseRegisteredProductionJson?> Validate(RequestSetProductionJson request)
+    {
+        var user = await _userRepository.GetByEmail(request.Email);
+        if (user is null)
+            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.USER_NOT_REGISTERED);
+
+        var dateError = ValidateProductionDateTime(request, user);
+        if (dateError is not null)
+            return dateError;
+
+        var order = await _orderRepository.GetByCode(request.Order);
+        if (order is null)
+            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.ORDER_NOT_REGISTERED);
+
+        var quantityError = ValidateQuantity(request, order);
+        if (quantityError is not null)
+            return quantityError;
+
+        var materialError = ValidateMaterial(request, order);
+        if (materialError is not null)
+            return materialError;
+
+        return ValidateCycleTime(request, order);
+    }
+
+    private static ResponseRegisteredProductionJson? ValidateProductionDateTime(RequestSetProductionJson request, User user)
+    {
+        var productionDateTime = DateTime.Parse($"{request.ProductionDate} {request.ProductionTime}");
+
+        if (productionDateTime < user.InitialDate || (user.EndDate.HasValue && productionDateTime > user.EndDate.Value))
+            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.POINTING_DATA_INVALID);
+
+        return null;
+    }
+
+    private static ResponseRegisteredProductionJson? ValidateQuantity(RequestSetProductionJson request, OrderDto order)
+    {
+        if (request.Quantity <= 0 || request.Quantity > order.Quantity)
+            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.QUANTITY_INVALID);
+
+        return null;
+    }
+
+    private static ResponseRegisteredProductionJson? ValidateMaterial(RequestSetProductionJson request, OrderDto order)
+    {
+        if (!order.Materials.Any(m => m.MaterialCode == request.MaterialCode))
+            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.MATERIAL_NOT_REGISTERED);
+
+        return null;
+    }
+
+    private static ResponseRegisteredProductionJson? ValidateCycleTime(RequestSetProductionJson request, OrderDto order)
+    {
+        if (request.CycleTime <= 0)
+            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.INVALID_CYCLE);
+
+        if (request.CycleTime < order.CycleTime)
+            return ResponseRegisteredProductionJson.Success(SequorConstants.PRODUCTION_REGISTERED_WITH_ALERT);
+
+        return null;
+    }
+}

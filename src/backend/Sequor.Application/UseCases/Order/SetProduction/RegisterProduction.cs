@@ -1,102 +1,46 @@
-﻿using Sequor.Communication.Requests.Order;
+﻿using MapsterMapper;
+using Sequor.Communication.Requests.Order;
 using Sequor.Communication.Responses.Order;
-using Sequor.Domain.Repositories.Order;
-using Sequor.Domain.Repositories.User;
+using Sequor.Domain.Repositories.Production;
+using Sequor.Domain.Repositories.UnitOfWork;
 using Sequor.Domain.ValueObjects;
-using Sequor.Exceptions;
+using CommunicationConstants = Sequor.Communication.ValueObjects.SequorConstants;
 
 namespace Sequor.Application.UseCases.Order.SetProduction;
 
 public class RegisterProduction : IRegisterProduction
 {
-    private readonly IUserReadOnlyRepository _userRepository;
-    private readonly IOrderReadOnlyRepository _orderRepository;
-   
+    private readonly IRegisterProductionValidator _validator;
+    private readonly IProductionWriteOnlyRepository _repository;
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
+
     public RegisterProduction(
-        IUserReadOnlyRepository userRepository, 
-        IOrderReadOnlyRepository orderRepository)
+        IRegisterProductionValidator validator, 
+        IProductionWriteOnlyRepository repository,
+        IUnitOfWork unitOfWork,
+        IMapper mapper)
     {
-        _userRepository = userRepository;
-        _orderRepository = orderRepository;
+        _validator = validator;
+        _repository = repository;
+        _unitOfWork = unitOfWork;
+        _mapper = mapper;
     }
 
     public async Task<ResponseRegisteredProductionJson> Execute(RequestSetProductionJson request)
     {
-        var (result, response) = await Validate(request);
+        var response = await _validator.Validate(request);
 
-        if (!result && response is not null)
+        if (response is not null && response.Type == CommunicationConstants.TYPE_ERROR)
             return response;
 
-        return ResponseRegisteredProductionJson.Success(
-            string.IsNullOrWhiteSpace(response?.Description)
-            ? SequorConstants.PRODUCTION_REGISTERED
-            : response.Description
-        );
-    }
+        var production = _mapper.Map<Domain.Entities.Production>(request);
 
-    private async Task<(bool, ResponseRegisteredProductionJson?)> Validate(RequestSetProductionJson request)
-    {
-        var user = await _userRepository.GetByEmail(request.Email);
+        await _repository.Add(production);
+        await _unitOfWork.Commit();
 
-        var userExists = user is not null;
-
-        if (!userExists)
-        {
-            return (!userExists, ResponseRegisteredProductionJson.Error(
-                 ResourceMessagesExceptions.USER_NOT_REGISTERED
-            ));
-        }
-
-        var productionDateTime = DateTime.Parse($"{request.ProductionDate} {request.ProductionTime}");
-
-        if (productionDateTime < user!.InitialDate || productionDateTime > user!.EndDate)
-        {
-            return (!userExists, ResponseRegisteredProductionJson.Error(
-                 ResourceMessagesExceptions.POINTING_DATA_INVALID
-            ));
-        }
-
-        var order = await _orderRepository.GetByCode(request.Order);
-
-        var orderExists = order is not null;
-
-        if (!orderExists)
-        {
-            return (!orderExists, ResponseRegisteredProductionJson.Error(
-                 ResourceMessagesExceptions.ORDER_NOT_REGISTERED
-            ));
-        }
-
-        if (request.Quantity <= 0 && request.Quantity > order!.Quantity)
-        {
-            return (false, ResponseRegisteredProductionJson.Error(
-                 ResourceMessagesExceptions.QUANTITY_INVALID
-            ));
-        }
-
-        var materialExists = order!.Materials.Any(m => m.MaterialCode == request.MaterialCode);
-
-        if (!materialExists)
-        {
-            return (materialExists, ResponseRegisteredProductionJson.Error(
-                 ResourceMessagesExceptions.MATERIAL_NOT_REGISTERED
-            ));
-        }
-
-        if (request.CycleTime <= 0)
-        {
-            return (false, ResponseRegisteredProductionJson.Error(
-                 ResourceMessagesExceptions.INVALID_CYCLE
-            ));
-        }
-
-        if (request.CycleTime < order.CycleTime)
-        {
-            return (true, ResponseRegisteredProductionJson.Success(
-                 SequorConstants.PRODUCTION_REGISTERED_WITH_ALERT
-            ));
-        }
-
-        return (true, null);
+        return response is not null
+            ? ResponseRegisteredProductionJson.Success(SequorConstants.PRODUCTION_REGISTERED_WITH_ALERT)
+            : ResponseRegisteredProductionJson.Success(SequorConstants.PRODUCTION_REGISTERED);
     }
 }

@@ -9,8 +9,4 @@ public class Production
     public decimal Quantity { get; set; }
     public string MaterialCode { get; set; } = string.Empty;
     public decimal CycleTime { get; set; }
-
-    public User User { get; set; } = null!;
-    public Order Order { get; set; } = null!;
-    public Material Material { get; set; } = null!;
 }

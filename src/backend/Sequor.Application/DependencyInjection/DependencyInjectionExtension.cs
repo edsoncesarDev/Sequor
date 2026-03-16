@@ -24,6 +24,7 @@ public static class DependencyInjectionExtension
     private static void AddServicesOrder(IServiceCollection services)
     {
         services.AddScoped<IGetOrders, GetOrders>();
+        services.AddScoped<IRegisterProductionValidator, RegisterProductionValidator>();
         services.AddScoped<IRegisterProduction, RegisterProduction>();
     }
 
