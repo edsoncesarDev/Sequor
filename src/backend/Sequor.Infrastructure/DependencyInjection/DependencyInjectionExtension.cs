@@ -3,9 +3,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Sequor.Domain.Repositories.Order;
+using Sequor.Domain.Repositories.User;
 using Sequor.Infrastructure.DataAccess.Context;
 using Sequor.Infrastructure.DataAccess.Docker;
-using Sequor.Infrastructure.DataAccess.Repositories;
+using Sequor.Infrastructure.DataAccess.Repositories.Order;
+using Sequor.Infrastructure.DataAccess.Repositories.User;
 using Sequor.Infrastructure.Extensions;
 using System.Reflection;
 
@@ -43,6 +45,7 @@ public static class DependencyInjectionExtension
 
     private static void AddRepositories(IServiceCollection services)
     {
-        services.AddScoped<IReadOnlyOrder, OrderRepository>();
+        services.AddScoped<IOrderReadOnlyRepository, OrderRepository>();
+        services.AddScoped<IUserReadOnlyRepository, UserRepository>();
     }
 }

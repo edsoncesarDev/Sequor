@@ -4,6 +4,7 @@ using MapsterMapper;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Sequor.Application.UseCases.Order.Get;
+using Sequor.Application.UseCases.Order.SetProduction;
 
 namespace Sequor.Application.DependencyInjection;
 
@@ -23,6 +24,7 @@ public static class DependencyInjectionExtension
     private static void AddServicesOrder(IServiceCollection services)
     {
         services.AddScoped<IGetOrders, GetOrders>();
+        services.AddScoped<IRegisterProduction, RegisterProduction>();
     }
 
     private static void AddMapster(IServiceCollection services)

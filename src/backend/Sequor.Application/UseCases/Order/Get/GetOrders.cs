@@ -6,10 +6,10 @@ namespace Sequor.Application.UseCases.Order.Get;
 
 public class GetOrders : IGetOrders
 {
-    private readonly IReadOnlyOrder _repository;
+    private readonly IOrderReadOnlyRepository _repository;
     private readonly IMapper _mapper;
 
-    public GetOrders(IReadOnlyOrder repository, IMapper mapper)
+    public GetOrders(IOrderReadOnlyRepository repository, IMapper mapper)
     {
         _repository = repository;
         _mapper = mapper;

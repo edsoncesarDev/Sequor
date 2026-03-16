@@ -2,7 +2,8 @@
 
 namespace Sequor.Domain.Repositories.Order;
 
-public interface IReadOnlyOrder
+public interface IOrderReadOnlyRepository
 {
     Task<IList<OrderDto>> GetAllAsync();
+    Task<OrderDto?> GetByCode(string order);
 }

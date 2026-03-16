@@ -22,7 +22,7 @@ namespace Sequor.Exceptions {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class ResourceMessagesExceptions {
+    public class ResourceMessagesExceptions {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace Sequor.Exceptions {
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Sequor.Exceptions.ResourceMessagesExceptions", typeof(ResourceMessagesExceptions).Assembly);
@@ -51,12 +51,66 @@ namespace Sequor.Exceptions {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
             set {
                 resourceCulture = value;
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Falha no apontamento - Tempo de ciclo deve ser maior que zero..
+        /// </summary>
+        public static string INVALID_CYCLE {
+            get {
+                return ResourceManager.GetString("INVALID_CYCLE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Falha no apontamento - Material não cadastrado!.
+        /// </summary>
+        public static string MATERIAL_NOT_REGISTERED {
+            get {
+                return ResourceManager.GetString("MATERIAL_NOT_REGISTERED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Falha no apontamento - Ordem não cadastrada!.
+        /// </summary>
+        public static string ORDER_NOT_REGISTERED {
+            get {
+                return ResourceManager.GetString("ORDER_NOT_REGISTERED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Falha no apontamento - Data de apontamento fora do período permitido para o usuário..
+        /// </summary>
+        public static string POINTING_DATA_INVALID {
+            get {
+                return ResourceManager.GetString("POINTING_DATA_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Falha no apontamento - A quantidade deve ser maior que 0 e menor ou igual a quantidade da Ordem selecionada..
+        /// </summary>
+        public static string QUANTITY_INVALID {
+            get {
+                return ResourceManager.GetString("QUANTITY_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Falha no apontamento - Usuário não cadastrado!.
+        /// </summary>
+        public static string USER_NOT_REGISTERED {
+            get {
+                return ResourceManager.GetString("USER_NOT_REGISTERED", resourceCulture);
             }
         }
     }
