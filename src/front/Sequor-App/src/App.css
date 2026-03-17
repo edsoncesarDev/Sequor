@@ -1,0 +1,12 @@
+/* Override global defaults for the dark-themed app */
+body {
+  background-color: #0d1117;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  border: none;
+}

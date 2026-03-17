@@ -1,5 +1,5 @@
-export interface Response {
-  status: string;
-  type: string;
+export interface ApiResponse {
+  status: number;
+  type: 'S' | 'E';
   description: string;
 }

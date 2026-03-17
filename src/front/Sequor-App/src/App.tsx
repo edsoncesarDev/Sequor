@@ -1,11 +1,8 @@
-import './App.css'
+import './App.css';
+import ProductionPage from './pages/ProductionPage';
 
 function App() {
-
-  return (
-    <>
-    </>
-  )
+  return <ProductionPage />;
 }
 
-export default App
+export default App;
