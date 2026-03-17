@@ -67,7 +67,7 @@ public class RegisterProductionValidator : IRegisterProductionValidator
         if (request.Quantity <= 0)
             return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.QUANTITY_INVALID);
 
-        var totalProduced = await _productionRepository.GetTotalQuantityByOrderCodeAsync(request.Order);
+        var totalProduced = await _productionRepository.GetTotalQuantityByOrderCode(request.Order);
 
         if (totalProduced + request.Quantity > order.Quantity)
             return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.QUANTITY_PRODUCED_INVALID);

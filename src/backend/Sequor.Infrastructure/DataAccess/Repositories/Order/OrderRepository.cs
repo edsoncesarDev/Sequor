@@ -25,7 +25,7 @@ public class OrderRepository : IOrderReadOnlyRepository
             .FirstOrDefaultAsync();
     }
 
-    public async Task<IList<OrderDto>> GetAllAsync()
+    public async Task<IList<OrderDto>> GetAll()
     {
         return await _context.Orders
             .AsNoTracking()

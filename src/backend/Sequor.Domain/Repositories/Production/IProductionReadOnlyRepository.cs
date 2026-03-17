@@ -2,6 +2,6 @@
 
 public interface IProductionReadOnlyRepository
 {
-    Task<IList<Domain.Entities.Production>> GetAllAsync();
-    Task<decimal> GetTotalQuantityByOrderCodeAsync(string orderCode);
+    Task<IList<Domain.Entities.Production>> GetByEmail(string email);
+    Task<decimal> GetTotalQuantityByOrderCode(string orderCode);
 }

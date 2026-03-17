@@ -15,9 +15,9 @@ public class GetProductions : IGetProductions
         _mapper = mapper;
     }
 
-    public async Task<ResponseProductionsJson> Execute()
+    public async Task<ResponseProductionsJson> Execute(string email)
     {
-        var productions = await _repository.GetAllAsync();
+        var productions = await _repository.GetByEmail(email);
 
         return new ResponseProductionsJson
         {

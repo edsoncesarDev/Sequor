@@ -21,12 +21,14 @@ public class OrdersController : SequorBaseController
             : NoContent();
     }
 
-    [HttpGet("GetProductions")]
+    [HttpGet("GetProduction")]
     [ProducesResponseType(typeof(ResponseProductionsJson), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
-    public async Task<IActionResult> GetProductions([FromServices] IGetProductions useCase)
+    public async Task<IActionResult> GetProductions(
+        [FromServices] IGetProductions useCase,
+        [FromQuery] string email)
     {
-        var response = await useCase.Execute();
+        var response = await useCase.Execute(email);
 
         return response.Productions.Any()
             ? Ok(response)

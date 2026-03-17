@@ -115,6 +115,15 @@ namespace Sequor.Exceptions {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Erro desconhecido..
+        /// </summary>
+        public static string UNKNOWN_ERROR {
+            get {
+                return ResourceManager.GetString("UNKNOWN_ERROR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Falha no apontamento - Usuário não cadastrado!.
         /// </summary>
         public static string USER_NOT_REGISTERED {

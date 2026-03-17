@@ -1,3 +1,4 @@
+using Sequor.API.Filters;
 using Sequor.API.Swagger;
 using Sequor.Application.DependencyInjection;
 using Sequor.Infrastructure.DependencyInjectionExtension;
@@ -12,6 +13,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddApplication(builder.Configuration);
 await builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddSwagger();
+builder.Services.AddMvc(options => options.Filters.Add(typeof(ExceptionFilter)));
 
 const string CORS_POLICY = "CorsPolicy";
 builder.Services.AddCors(options =>
@@ -49,9 +51,6 @@ await app.RunAsync();
 
 void MigrateDataBase()
 {
-    //if (builder.Configuration.IsUnitTestEnvironment())
-    //    return;
-
     var connectionString = builder.Configuration.ConnectionString();
     var serviceScope = app.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
 

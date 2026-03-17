@@ -135,6 +135,9 @@
   <data name="QUANTITY_PRODUCED_INVALID" xml:space="preserve">
     <value>Falha no apontamento - Quantidade informada excede a quantidade disponível da ordem.</value>
   </data>
+  <data name="UNKNOWN_ERROR" xml:space="preserve">
+    <value>Erro desconhecido.</value>
+  </data>
   <data name="USER_NOT_REGISTERED" xml:space="preserve">
     <value>Falha no apontamento - Usuário não cadastrado!</value>
   </data>

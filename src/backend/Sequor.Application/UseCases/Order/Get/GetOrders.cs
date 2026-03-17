@@ -17,7 +17,7 @@ public class GetOrders : IGetOrders
 
     public async Task<ResponseOrdersJson> Execute()
     {
-        var orders = await _repository.GetAllAsync();
+        var orders = await _repository.GetAll();
 
         return new ResponseOrdersJson
         {
