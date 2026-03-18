@@ -1,13 +1,14 @@
 import type { Order } from "../models/Order";
-import type { Production } from "../models/Production";
 import type { SetProductionRequest } from "../models/SetProductionRequest";
 import type { ApiResponse } from "../models/Response";
 import { api } from "./api";
+import type { ProductionRecord } from "../models/productionRecord";
 
 const ENDPOINTS = {
   getOrders: '/Orders/GetOrders',
   getProduction: '/Orders/GetProduction',
   setProduction: '/Orders/SetProduction',
+  email: 'teste@sequor.com.br'
 } as const;
 
 export const ordersService = {
@@ -17,9 +18,9 @@ export const ordersService = {
     return response.data.orders;
   },
 
-  async getProduction(email: string): Promise<Production[]> {
+  async getProduction(): Promise<ProductionRecord[]> {
     const response = await api.get(ENDPOINTS.getProduction, {
-      params: { Email: email },
+      params: { Email: ENDPOINTS.email },
     });
     return response.data.productions;
   },

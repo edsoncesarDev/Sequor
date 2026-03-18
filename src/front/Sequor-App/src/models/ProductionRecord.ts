@@ -1,7 +1,6 @@
-export interface Production {
+export interface ProductionRecord {
   order: string;
-  productionDate: string;
-  productionTime: string;
+  date: string;
   quantity: number;
   materialCode: string;
   cycleTime: number;
