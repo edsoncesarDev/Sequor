@@ -1,4 +1,5 @@
 
+import { useState } from 'react';
 import type { Order } from '../models/Order';
 import CycleTimerWidget from './CycleTimerWidget';
 import { formatSeconds } from '../utils/formatTime';
@@ -10,8 +11,8 @@ export interface FormState {
   onDateChange: (value: string) => void;
   productionTime: string;
   onTimeChange: (value: string) => void;
-  quantity: number;
-  onQuantityChange: (value: number) => void;
+  quantityInput: string;
+  onQuantityInputChange: (value: string) => void;
   materialCode: string;
   onMaterialChange: (value: string) => void;
   selectedOrder: Order | null;
@@ -49,12 +50,15 @@ const ProductionFormPanel = ({
     onDateChange,
     productionTime,
     onTimeChange,
-    quantity,
-    onQuantityChange,
+    quantityInput,
+    onQuantityInputChange,
     materialCode,
     onMaterialChange,
     selectedOrder,
   } = formState;
+  const [emailTouched, setEmailTouched] = useState(false);
+  const [quantityTouched, setQuantityTouched] = useState(false);
+
   const cycleTime = selectedOrder?.cycleTime ?? 0;
   const remaining = Math.max(0, Math.ceil(cycleTime) - elapsed);
   const isReady = !!selectedOrder && elapsed >= cycleTime;
@@ -67,9 +71,13 @@ const ProductionFormPanel = ({
           type="email"
           value={email}
           onChange={(e) => onEmailChange(e.target.value)}
+          onBlur={() => setEmailTouched(true)}
           placeholder="usuario@sequor.com.br"
-          className={inputClass}
+          className={`${inputClass}${emailTouched && email === '' ? ' border-red-500' : ''}`}
         />
+        {emailTouched && email === '' && (
+          <p className="text-red-400 text-xs" style={{ marginTop: '5px' }}>O campo e-mail é obrigatório.</p>
+        )}
       </div>
 
       <div>
@@ -120,11 +128,15 @@ const ProductionFormPanel = ({
           <input
             type="number"
             min={1}
-            value={quantity}
-            onChange={(e) => onQuantityChange(Math.max(1, Number(e.target.value)))}
-            className={inputClass}
+            value={quantityInput}
+            onChange={(e) => onQuantityInputChange(e.target.value)}
+            onBlur={() => setQuantityTouched(true)}
+            className={`${inputClass}${quantityTouched && quantityInput === '' ? ' border-red-500' : ''}`}
           />
         </div>
+        {quantityTouched && quantityInput === '' && (
+          <p className="text-red-400 text-xs" style={{ marginTop: '5px' }}>O campo quantidade é obrigatório.</p>
+        )}
       </div>
 
       <div>

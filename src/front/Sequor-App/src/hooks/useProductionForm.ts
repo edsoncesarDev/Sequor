@@ -18,6 +18,7 @@ export function useProductionForm(email: string, orders: Order[]) {
   const [productionDate, setProductionDate] = useState(getTodayDate());
   const [productionTime, setProductionTime] = useState(getCurrentTime());
   const [quantity, setQuantity] = useState<number>(1);
+  const [quantityInput, setQuantityInputState] = useState<string>('1');
   const [materialCode, setMaterialCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -32,11 +33,18 @@ export function useProductionForm(email: string, orders: Order[]) {
     setMaterialCode(order?.materials[0]?.materialCode ?? '');
   };
 
+  const setQuantityInput = (value: string) => {
+    setQuantityInputState(value);
+    const n = Number(value);
+    if (value !== '' && n >= 1) setQuantity(n);
+  };
+
   const reset = () => {
     setSelectedOrderId('');
     setProductionDate(getTodayDate());
     setProductionTime(getCurrentTime());
     setQuantity(1);
+    setQuantityInputState('1');
     setMaterialCode('');
   };
 
@@ -68,11 +76,13 @@ export function useProductionForm(email: string, orders: Order[]) {
   };
 
   const canSubmit = (elapsed: number): boolean =>
+    !!email &&
     !!selectedOrder &&
     elapsed >= (selectedOrder.cycleTime ?? 0) &&
     !!materialCode &&
     !!productionDate &&
-    !!productionTime;
+    !!productionTime &&
+    quantityInput !== '';
 
   return {
     selectedOrder,
@@ -80,6 +90,7 @@ export function useProductionForm(email: string, orders: Order[]) {
     productionDate,
     productionTime,
     quantity,
+    quantityInput,
     materialCode,
     submitting,
     canSubmit,
@@ -87,6 +98,7 @@ export function useProductionForm(email: string, orders: Order[]) {
     setProductionDate,
     setProductionTime,
     setQuantity,
+    setQuantityInput,
     setMaterialCode,
     submit,
     reset,
