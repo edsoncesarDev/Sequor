@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { toast } from 'sonner';
 import type { ProductionRecord } from '../models/productionRecord';
 import { ordersService } from '../services/ordersService';
 import { formatDate } from '../utils/formatDate';
@@ -21,12 +22,11 @@ const HEADERS = [
 const ProductionListPanel = () => {
   const [productions, setProductions] = useState<ProductionRecord[]>([]);
   const [loading, setLoading]         = useState(true);
-  const [error, setError]             = useState<string | null>(null);
 
   useEffect(() => {
     ordersService.getProduction()
       .then((data) => setProductions(data ?? []))
-      .catch(() => setError('Erro ao buscar apontamentos. Tente novamente.'))
+      .catch(() => toast.error('Erro ao buscar apontamentos.'))
       .finally(() => setLoading(false));
   }, []);
 
@@ -37,17 +37,14 @@ const ProductionListPanel = () => {
         {loading && <SpinnerIcon />}
       </div>
 
-      {error && (
-        <p className="text-red-400 text-sm">{error}</p>
+      {!loading && productions.length === 0 && (
+        <div className="flex flex-col items-center gap-3 py-8">
+          <i className="fa-solid fa-circle-exclamation text-5xl text-gray-500 opacity-50" />
+          <p className="text-gray-400 text-sm">Nenhum apontamento registrado.</p>
+        </div>
       )}
 
-      {!loading && !error && (
-        productions.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 py-8">
-            <i className="fa-solid fa-circle-exclamation text-5xl text-gray-500 opacity-50" />
-            <p className="text-gray-400 text-sm">Nenhum apontamento registrado.</p>
-          </div>
-        ) : (
+      {!loading && productions.length > 0 && (
           <div className="overflow-x-auto rounded-xl">
             <table className="w-full text-sm border-collapse">
               <thead>
@@ -78,7 +75,6 @@ const ProductionListPanel = () => {
               </tbody>
             </table>
           </div>
-        )
       )}
     </div>
   );
