@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { ProductionRecord } from '../models/productionRecord';
 import { ordersService } from '../services/ordersService';
+import { formatDate } from '../utils/formatDate';
 
 const SpinnerIcon = () => (
   <svg className="animate-spin" viewBox="0 0 24 24" width="18" height="18" fill="none">
@@ -8,16 +9,6 @@ const SpinnerIcon = () => (
     <path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
   </svg>
 );
-
-const formatDate = (dateStr: string) => {
-  if (!dateStr) return '-';
-  const d = new Date(dateStr);
-  if (isNaN(d.getTime())) return dateStr;
-  return d.toLocaleString('pt-BR', {
-    day: '2-digit', month: '2-digit', year: 'numeric',
-    hour: '2-digit', minute: '2-digit',
-  }).replace(',', '');
-};
 
 const HEADERS = [
   { key: 'order',        label: 'Ordem' },
