@@ -1,15 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 
-/**
- * Tracks elapsed seconds since the timer was activated.
- * Resets whenever `active` becomes false or `resetKey` changes.
- */
 export function useCycleTimer(active: boolean, resetKey?: unknown): number {
   const [elapsed, setElapsed] = useState(0);
   const startRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!active) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setElapsed(0);
       startRef.current = null;
       return;
