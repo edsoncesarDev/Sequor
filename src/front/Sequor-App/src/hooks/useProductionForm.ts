@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
+import { toast } from 'sonner';
 import type { Order } from '../models/Order';
 import type { SetProductionRequest } from '../models/SetProductionRequest';
-import type { ApiResponse } from '../models/Response';
 import { ordersService } from '../services/ordersService';
 
 function getTodayDate(): string {
@@ -19,7 +19,6 @@ export function useProductionForm(email: string, orders: Order[]) {
   const [productionTime, setProductionTime] = useState(getCurrentTime());
   const [quantity, setQuantity] = useState<number>(1);
   const [materialCode, setMaterialCode] = useState('');
-  const [response, setResponse] = useState<ApiResponse | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const selectedOrder = useMemo(
@@ -31,7 +30,6 @@ export function useProductionForm(email: string, orders: Order[]) {
     setSelectedOrderId(orderId);
     const order = orders.find((o) => o.order === orderId);
     setMaterialCode(order?.materials[0]?.materialCode ?? '');
-    setResponse(null);
   };
 
   const reset = () => {
@@ -40,7 +38,6 @@ export function useProductionForm(email: string, orders: Order[]) {
     setProductionTime(getCurrentTime());
     setQuantity(1);
     setMaterialCode('');
-    setResponse(null);
   };
 
   const submit = async (elapsed: number) => {
@@ -57,16 +54,14 @@ export function useProductionForm(email: string, orders: Order[]) {
         cycleTime: elapsed,
       };
       const result = await ordersService.setProduction(payload);
-      setResponse(result);
-      if (result.type === 'S') {
+      if (result.type === 'E') {
+        toast.error(result.description);
+      } else {
+        toast.success(result.description);
         reset();
       }
     } catch {
-      setResponse({
-        status: 500,
-        type: 'E',
-        description: 'Erro ao enviar o apontamento. Tente novamente.',
-      });
+      toast.error('Erro ao enviar o apontamento. Tente novamente.');
     } finally {
       setSubmitting(false);
     }
@@ -86,7 +81,6 @@ export function useProductionForm(email: string, orders: Order[]) {
     productionTime,
     quantity,
     materialCode,
-    response,
     submitting,
     canSubmit,
     selectOrder,

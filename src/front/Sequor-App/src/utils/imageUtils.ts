@@ -1,7 +1,3 @@
-/**
- * Converts a hex-encoded image string (e.g. "0xFF D8 FF...") to a data URL.
- * Returns null when the data is too short or invalid.
- */
 export function hexToImageSrc(hex: string | undefined | null): string | null {
   if (!hex) return null;
   const cleaned = hex.replace(/\s/g, '');

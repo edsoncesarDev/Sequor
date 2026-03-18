@@ -8,7 +8,7 @@ import { useCycleTimer } from '../hooks/useCycleTimer';
 
 const ProductionPage = () => {
   const [email, setEmail] = useState('teste@sequor.com.br');
-  const { orders, error, fetchOrders } = useOrders();
+  const { orders, fetchOrders } = useOrders();
   const form = useProductionForm(email, orders);
   const elapsed = useCycleTimer(!!form.selectedOrder, form.selectedOrderId);
 
@@ -31,7 +31,6 @@ const ProductionPage = () => {
           <ProductionFormPanel
             email={email}
             onEmailChange={setEmail}
-            ordersError={error}
             orders={orders}
             formState={{
               selectedOrderId: form.selectedOrderId,
@@ -54,7 +53,6 @@ const ProductionPage = () => {
             order={form.selectedOrder}
             canSubmit={canSubmit}
             submitting={form.submitting}
-            response={form.response}
             onSubmit={handleSubmit}
           />
         </div>

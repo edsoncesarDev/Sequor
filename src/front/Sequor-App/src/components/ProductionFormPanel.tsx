@@ -20,7 +20,6 @@ export interface FormState {
 interface ProductionFormPanelProps {
   email: string;
   onEmailChange: (value: string) => void;
-  ordersError: string | null;
   orders: Order[];
   formState: FormState;
   elapsed: number;
@@ -39,7 +38,6 @@ const ChevronDownIcon = () => (
 const ProductionFormPanel = ({
   email,
   onEmailChange,
-  ordersError,
   orders,
   formState,
   elapsed,
@@ -63,7 +61,6 @@ const ProductionFormPanel = ({
 
   return (
     <div className="bg-[#161b27] rounded-2xl p-6 flex flex-col gap-5">
-      {/* Email row */}
       <div>
         <label className={labelClass}>E-mail:</label>
         <input
@@ -75,11 +72,6 @@ const ProductionFormPanel = ({
         />
       </div>
 
-      {ordersError && (
-        <p className="text-red-400 text-sm -mt-2">{ordersError}</p>
-      )}
-
-      {/* Order */}
       <div>
         <label className={labelClass}>Ordem:</label>
         <div className="relative">
@@ -102,7 +94,6 @@ const ProductionFormPanel = ({
         </div>
       </div>
 
-      {/* Date */}
       <div>
         <label className={labelClass}>Data de Apontamento</label>
         <input
@@ -113,7 +104,6 @@ const ProductionFormPanel = ({
         />
       </div>
 
-      {/* Time */}
       <div>
         <label className={labelClass}>Hora de Apontamento</label>
         <input
@@ -124,7 +114,6 @@ const ProductionFormPanel = ({
         />
       </div>
 
-      {/* Quantity */}
       <div>
         <label className={labelClass}>Quantidade</label>
         <div className="relative">
@@ -138,7 +127,6 @@ const ProductionFormPanel = ({
         </div>
       </div>
 
-      {/* Material */}
       <div>
         <label className={labelClass}>Material Utilizado</label>
         <div className="relative">
@@ -161,7 +149,6 @@ const ProductionFormPanel = ({
         </div>
       </div>
 
-      {/* Cycle time display + circular timer */}
       {selectedOrder && (
         <div className="flex items-center justify-between gap-4 pt-2">
           <div>

@@ -1,4 +1,4 @@
-import axios, { type AxiosError } from "axios";
+import axios from "axios";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL as string;
 
@@ -8,7 +8,3 @@ export const api = axios.create({
     "Content-Type": "application/json",
   },
 });
-
-export function isApiError(error: unknown): error is AxiosError {
-  return axios.isAxiosError(error);
-}

@@ -1,8 +1,14 @@
 import './App.css';
+import { Toaster } from 'sonner';
 import ProductionPage from './pages/ProductionPage';
 
 function App() {
-  return <ProductionPage />;
+  return (
+    <>
+      <Toaster position="top-right" richColors />
+      <ProductionPage />
+    </>
+  );
 }
 
 export default App;
