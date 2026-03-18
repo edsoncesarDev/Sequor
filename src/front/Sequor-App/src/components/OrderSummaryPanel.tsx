@@ -1,6 +1,5 @@
 import type { Order } from '../models/Order';
 import MaterialListItem from './MaterialListItem';
-import { hexToImageSrc } from '../utils/imageUtils';
 
 interface OrderSummaryPanelProps {
   order: Order | null;
@@ -53,7 +52,6 @@ const OrderSummaryPanel = ({
   submitting,
   onSubmit,
 }: OrderSummaryPanelProps) => {
-  const imageSrc = order ? hexToImageSrc(order.image) : null;
   const normalizedImage = order?.image?.replace(/\s/g, '').toLowerCase() ?? '';
   const isZeroImage    = /^(0x)?0+$/i.test(normalizedImage);
   const isOneImage     = /^(0x)?0*1$/i.test(normalizedImage);
@@ -65,12 +63,6 @@ const OrderSummaryPanel = ({
       <div className="bg-[#1c2130] rounded-xl flex items-center justify-center" style={{ height: 156 }}>
         {!order ? (
           <PhotoIcon />
-        ) : imageSrc ? (
-          <img
-            src={imageSrc}
-            alt={order?.productDescription}
-            className="max-h-full max-w-full object-contain rounded-xl"
-          />
         ) : isZeroImage ? (
           <WarehouseIcon variant="light" />
         ) : isOneImage ? (
