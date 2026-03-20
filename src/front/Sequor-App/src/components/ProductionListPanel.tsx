@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
-import type { ProductionRecord } from '../models/productionRecord';
+import type { ProductionRecord } from '../models/ProductionRecord';
 import { ordersService } from '../services/ordersService';
 import { formatDate } from '../utils/formatDate';
 
