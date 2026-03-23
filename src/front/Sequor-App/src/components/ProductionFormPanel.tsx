@@ -3,6 +3,8 @@ import { useState } from 'react';
 import type { Order } from '../models/Order';
 import CycleTimerWidget from './CycleTimerWidget';
 import { formatSeconds } from '../utils/formatTime';
+import { getEmailError, getDateError, getTimeError, getMaterialError, getQuantityError } from '../utils/validators';
+import ErrorMessage from '../utils/ErrorMessage';
 
 export interface FormState {
   selectedOrderId: string;
@@ -57,7 +59,10 @@ const ProductionFormPanel = ({
     selectedOrder,
   } = formState;
   const [emailTouched, setEmailTouched] = useState(false);
+  const [dateTouched, setDateTouched] = useState(false);
+  const [timeTouched, setTimeTouched] = useState(false);
   const [quantityTouched, setQuantityTouched] = useState(false);
+  const [materialTouched, setMaterialTouched] = useState(false);
 
   const cycleTime = selectedOrder?.cycleTime ?? 0;
   const remaining = Math.max(0, Math.ceil(cycleTime) - elapsed);
@@ -73,10 +78,11 @@ const ProductionFormPanel = ({
           onChange={(e) => onEmailChange(e.target.value)}
           onBlur={() => setEmailTouched(true)}
           placeholder="usuario@sequor.com.br"
-          className={`${inputClass}${emailTouched && email === '' ? ' border-red-500' : ''}`}
+          onInvalid={(e) => e.preventDefault()}
+          className={`${inputClass}${emailTouched && getEmailError(email) ? ' border-red-500' : ''}`}
         />
-        {emailTouched && email === '' && (
-          <p className="text-red-400 text-xs" style={{ marginTop: '5px' }}>O campo e-mail é obrigatório.</p>
+        {emailTouched && getEmailError(email) && (
+          <ErrorMessage message={getEmailError(email)!} />
         )}
       </div>
 
@@ -108,8 +114,12 @@ const ProductionFormPanel = ({
           type="date"
           value={productionDate}
           onChange={(e) => onDateChange(e.target.value)}
-          className={inputClass}
+          onBlur={() => setDateTouched(true)}
+          className={`${inputClass}${dateTouched && getDateError(productionDate) ? ' border-red-500' : ''}`}
         />
+        {dateTouched && getDateError(productionDate) && (
+          <ErrorMessage message={getDateError(productionDate)!} />
+        )}
       </div>
 
       <div>
@@ -118,8 +128,12 @@ const ProductionFormPanel = ({
           type="time"
           value={productionTime}
           onChange={(e) => onTimeChange(e.target.value)}
-          className={inputClass}
+          onBlur={() => setTimeTouched(true)}
+          className={`${inputClass}${timeTouched && getTimeError(productionTime) ? ' border-red-500' : ''}`}
         />
+        {timeTouched && getTimeError(productionTime) && (
+          <ErrorMessage message={getTimeError(productionTime)!} />
+        )}
       </div>
 
       <div>
@@ -132,28 +146,23 @@ const ProductionFormPanel = ({
             onChange={(e) => onQuantityInputChange(e.target.value)}
             onBlur={() => setQuantityTouched(true)}
             onInvalid={(e) => e.preventDefault()}
-            className={`${inputClass}${quantityTouched && (quantityInput === '' || Number(quantityInput) <= 0) ? ' border-red-500' : ''}`}
+            className={`${inputClass}${quantityTouched && !!selectedOrder && getQuantityError(quantityInput, selectedOrder.quantity) ? ' border-red-500' : ''}`}
           />
         </div>
-        {quantityTouched && quantityInput === '' && (
-          <p className="text-red-400 text-xs" style={{ marginTop: '5px' }}>O campo quantidade é obrigatório.</p>
-        )}
-        {quantityTouched && quantityInput !== '' && Number(quantityInput) <= 0 && (
-          <p className="text-red-400 text-xs" style={{ marginTop: '5px' }}>O campo quantidade deve ser maior que zero.</p>
-        )}
-        {quantityTouched && !!selectedOrder && quantityInput !== '' && Number(quantityInput) > 0 && Number(quantityInput) > (selectedOrder?.quantity ?? 0) && (
-          <p className="text-red-400 text-xs" style={{ marginTop: '5px' }}>O campo quantidade deve ser menor ou igual à quantidade da ordem.</p>
+        {quantityTouched && !!selectedOrder && getQuantityError(quantityInput, selectedOrder.quantity) && (
+          <ErrorMessage message={getQuantityError(quantityInput, selectedOrder.quantity)!} />
         )}
       </div>
 
       <div>
-        <label className={labelClass}>Material Utilizado</label>
+        <label className={labelClass}>Material</label>
         <div className="relative">
           <select
             value={materialCode}
             onChange={(e) => onMaterialChange(e.target.value)}
+            onBlur={() => setMaterialTouched(true)}
             disabled={!selectedOrder}
-            className={`${inputClass} cursor-pointer pr-10 appearance-none disabled:opacity-50`}
+            className={`${inputClass} cursor-pointer pr-10 appearance-none disabled:opacity-50${materialTouched && getMaterialError(materialCode, !!selectedOrder) ? ' border-red-500' : ''}`}
           >
             <option value="">Selecione um Material</option>
             {selectedOrder?.materials.map((m) => (
@@ -166,6 +175,9 @@ const ProductionFormPanel = ({
             <ChevronDownIcon />
           </span>
         </div>
+        {materialTouched && getMaterialError(materialCode, !!selectedOrder) && (
+          <ErrorMessage message={getMaterialError(materialCode, !!selectedOrder)!} />
+        )}
       </div>
 
       {selectedOrder && (

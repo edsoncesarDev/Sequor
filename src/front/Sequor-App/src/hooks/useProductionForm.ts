@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import type { Order } from '../models/Order';
 import type { SetProductionRequest } from '../models/SetProductionRequest';
 import { ordersService } from '../services/ordersService';
+import { isValidEmail, getDateError, getTimeError, getMaterialError, getQuantityError } from '../utils/validators';
 
 function getTodayDate(): string {
   return new Date().toISOString().split('T')[0];
@@ -77,14 +78,13 @@ export function useProductionForm(email: string, orders: Order[]) {
 
   const canSubmit = (elapsed: number): boolean =>
     !!email &&
+    isValidEmail(email) &&
     !!selectedOrder &&
     elapsed >= (selectedOrder.cycleTime ?? 0) &&
-    !!materialCode &&
-    !!productionDate &&
-    !!productionTime &&
-    quantityInput !== '' &&
-    Number(quantityInput) > 0 &&
-    Number(quantityInput) <= (selectedOrder.quantity ?? 0);
+    getMaterialError(materialCode, !!selectedOrder) === null &&
+    getDateError(productionDate) === null &&
+    getTimeError(productionTime) === null &&
+    getQuantityError(quantityInput, selectedOrder.quantity) === null;
 
   return {
     selectedOrder,
