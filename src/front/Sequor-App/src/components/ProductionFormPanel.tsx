@@ -131,11 +131,18 @@ const ProductionFormPanel = ({
             value={quantityInput}
             onChange={(e) => onQuantityInputChange(e.target.value)}
             onBlur={() => setQuantityTouched(true)}
-            className={`${inputClass}${quantityTouched && quantityInput === '' ? ' border-red-500' : ''}`}
+            onInvalid={(e) => e.preventDefault()}
+            className={`${inputClass}${quantityTouched && (quantityInput === '' || Number(quantityInput) <= 0) ? ' border-red-500' : ''}`}
           />
         </div>
         {quantityTouched && quantityInput === '' && (
           <p className="text-red-400 text-xs" style={{ marginTop: '5px' }}>O campo quantidade é obrigatório.</p>
+        )}
+        {quantityTouched && quantityInput !== '' && Number(quantityInput) <= 0 && (
+          <p className="text-red-400 text-xs" style={{ marginTop: '5px' }}>O campo quantidade deve ser maior que zero.</p>
+        )}
+        {quantityTouched && !!selectedOrder && quantityInput !== '' && Number(quantityInput) > 0 && Number(quantityInput) > (selectedOrder?.quantity ?? 0) && (
+          <p className="text-red-400 text-xs" style={{ marginTop: '5px' }}>O campo quantidade deve ser menor ou igual à quantidade da ordem.</p>
         )}
       </div>
 

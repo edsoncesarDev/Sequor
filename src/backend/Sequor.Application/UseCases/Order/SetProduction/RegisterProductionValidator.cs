@@ -32,13 +32,13 @@ public class RegisterProductionValidator : IRegisterProductionValidator
         if (user is null)
             return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.USER_NOT_REGISTERED);
 
-        var dateError = ValidateProductionDateTime(request, user);
-        if (dateError is not null)
-            return dateError;
-
         var order = await _orderRepository.GetByCode(request.Order);
         if (order is null)
             return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.ORDER_NOT_REGISTERED);
+
+        var dateError = ValidateProductionDateTime(request, user);
+        if (dateError is not null)
+            return dateError;
 
         var quantityError = await ValidateQuantity(request, order);
         if (quantityError is not null)

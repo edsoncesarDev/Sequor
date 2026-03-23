@@ -82,7 +82,9 @@ export function useProductionForm(email: string, orders: Order[]) {
     !!materialCode &&
     !!productionDate &&
     !!productionTime &&
-    quantityInput !== '';
+    quantityInput !== '' &&
+    Number(quantityInput) > 0 &&
+    Number(quantityInput) <= (selectedOrder.quantity ?? 0);
 
   return {
     selectedOrder,
