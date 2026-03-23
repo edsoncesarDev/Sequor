@@ -132,6 +132,12 @@
   <data name="ORDER_NOT_REGISTERED" xml:space="preserve">
     <value>Falha no apontamento - Ordem não cadastrada!</value>
   </data>
+  <data name="POINTING_DATE_EMPTY" xml:space="preserve">
+    <value>Falha no apontamento - Data de apontamento é obrigatória.</value>
+  </data>
+  <data name="POINTING_TIME_EMPTY" xml:space="preserve">
+    <value>Falha no apontamento - Hora de apontamento é obrigatória.</value>
+  </data>
   <data name="POINTING_DATA_INVALID" xml:space="preserve">
     <value>Falha no apontamento - Data de apontamento fora do período permitido para o usuário.</value>
   </data>

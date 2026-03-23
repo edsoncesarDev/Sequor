@@ -115,6 +115,24 @@ namespace Sequor.Exceptions {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Falha no apontamento - Data de apontamento é obrigatória..
+        /// </summary>
+        public static string POINTING_DATE_EMPTY {
+            get {
+                return ResourceManager.GetString("POINTING_DATE_EMPTY", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Falha no apontamento - Hora de apontamento é obrigatória..
+        /// </summary>
+        public static string POINTING_TIME_EMPTY {
+            get {
+                return ResourceManager.GetString("POINTING_TIME_EMPTY", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Falha no apontamento - Data de apontamento fora do período permitido para o usuário..
         /// </summary>
         public static string POINTING_DATA_INVALID {

@@ -81,6 +81,12 @@ public class RegisterProductionValidator : IRegisterProductionValidator
 
     private static ResponseRegisteredProductionJson? ValidateProductionDateTime(RequestSetProductionJson request, User user)
     {
+        if (string.IsNullOrWhiteSpace(request.ProductionDate))
+            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.POINTING_DATE_EMPTY);
+
+        if (string.IsNullOrWhiteSpace(request.ProductionTime))
+            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.POINTING_TIME_EMPTY);
+
         if (!DateTime.TryParse($"{request.ProductionDate} {request.ProductionTime}", out var productionDateTime))
             return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.POINTING_DATA_INVALID);
 
