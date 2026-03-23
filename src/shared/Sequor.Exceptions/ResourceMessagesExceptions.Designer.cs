@@ -61,6 +61,15 @@ namespace Sequor.Exceptions {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Falha no apontamento - E-mail é obrigatório..
+        /// </summary>
+        public static string EMAIL_EMPTY {
+            get {
+                return ResourceManager.GetString("EMAIL_EMPTY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Falha no apontamento - Tempo de ciclo deve ser maior que zero..
         /// </summary>
         public static string INVALID_CYCLE {
@@ -70,11 +79,29 @@ namespace Sequor.Exceptions {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Falha no apontamento - E-mail inválido..
+        /// </summary>
+        public static string INVALID_EMAIL {
+            get {
+                return ResourceManager.GetString("INVALID_EMAIL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Falha no apontamento - Material não cadastrado!.
         /// </summary>
         public static string MATERIAL_NOT_REGISTERED {
             get {
                 return ResourceManager.GetString("MATERIAL_NOT_REGISTERED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Falha no apontamento - Código da ordem é obrigatório..
+        /// </summary>
+        public static string ORDER_COD_EMPTY {
+            get {
+                return ResourceManager.GetString("ORDER_COD_EMPTY", resourceCulture);
             }
         }
         

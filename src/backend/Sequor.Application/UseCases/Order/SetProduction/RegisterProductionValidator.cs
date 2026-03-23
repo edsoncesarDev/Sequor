@@ -1,3 +1,4 @@
+using System.Net.Mail;
 using Sequor.Communication.Requests.Order;
 using Sequor.Communication.Responses.Order;
 using Sequor.Domain.Dtos;
@@ -28,6 +29,14 @@ public class RegisterProductionValidator : IRegisterProductionValidator
 
     public async Task<ResponseRegisteredProductionJson?> Validate(RequestSetProductionJson request)
     {
+        var emailError = ValidateEmail(request.Email);
+        if (emailError is not null)
+            return emailError;
+
+        var orderError = ValidateOrder(request.Order);
+        if (orderError is not null)
+            return orderError;
+
         var user = await _userRepository.GetByEmail(request.Email);
         if (user is null)
             return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.USER_NOT_REGISTERED);
@@ -49,6 +58,25 @@ public class RegisterProductionValidator : IRegisterProductionValidator
             return materialError;
 
         return ValidateCycleTime(request, order);
+    }
+
+    private static ResponseRegisteredProductionJson? ValidateEmail(string? email)
+    {
+        if (string.IsNullOrWhiteSpace(email))
+            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.EMAIL_EMPTY);
+
+        if (!MailAddress.TryCreate(email, out var addr) || addr.Address != email)
+            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.INVALID_EMAIL);
+
+        return null;
+    }
+
+    private static ResponseRegisteredProductionJson? ValidateOrder(string? order)
+    {
+        if (string.IsNullOrWhiteSpace(order))
+            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.ORDER_COD_EMPTY);
+
+        return null;
     }
 
     private static ResponseRegisteredProductionJson? ValidateProductionDateTime(RequestSetProductionJson request, User user)

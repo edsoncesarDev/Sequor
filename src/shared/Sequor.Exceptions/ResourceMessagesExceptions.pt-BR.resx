@@ -117,11 +117,17 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="INVALID_EMAIL" xml:space="preserve">
+    <value>Falha no apontamento - E-mail inválido.</value>
+  </data>
   <data name="INVALID_CYCLE" xml:space="preserve">
     <value>Falha no apontamento - Tempo de ciclo deve ser maior que zero.</value>
   </data>
   <data name="MATERIAL_NOT_REGISTERED" xml:space="preserve">
     <value>Falha no apontamento - Material não cadastrado!</value>
+  </data>
+  <data name="ORDER_COD_EMPTY" xml:space="preserve">
+    <value>Falha no apontamento - Código da ordem é obrigatório.</value>
   </data>
   <data name="ORDER_NOT_REGISTERED" xml:space="preserve">
     <value>Falha no apontamento - Ordem não cadastrada!</value>
@@ -140,5 +146,8 @@
   </data>
   <data name="USER_NOT_REGISTERED" xml:space="preserve">
     <value>Falha no apontamento - Usuário não cadastrado!</value>
+  </data>
+  <data name="EMAIL_EMPTY" xml:space="preserve">
+    <value>Falha no apontamento - E-mail é obrigatório.</value>
   </data>
 </root>
