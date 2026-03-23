@@ -65,7 +65,7 @@ const ProductionFormPanel = ({
   const [materialTouched, setMaterialTouched] = useState(false);
 
   const cycleTime = selectedOrder?.cycleTime ?? 0;
-  const remaining = Math.max(0, Math.ceil(cycleTime) - elapsed);
+  const remaining = Math.max(0, cycleTime - elapsed);
   const isReady = !!selectedOrder && elapsed >= cycleTime;
 
   return (
@@ -188,7 +188,7 @@ const ProductionFormPanel = ({
               <span className={`font-bold ${isReady ? 'text-green-400' : 'text-yellow-400'}`}>
                 {formatSeconds(elapsed)}
               </span>
-              <span className="text-gray-400"> / {formatSeconds(Math.ceil(cycleTime))}</span>
+              <span className="text-gray-400"> / {cycleTime} s</span>
             </p>
             <p className="text-gray-400 text-sm mt-1">
               {isReady

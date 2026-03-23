@@ -17,9 +17,9 @@ export function useCycleTimer(active: boolean, resetKey?: unknown): number {
 
     const interval = setInterval(() => {
       if (startRef.current !== null) {
-        setElapsed(Math.floor((Date.now() - startRef.current) / 1000));
+        setElapsed(Math.round((Date.now() - startRef.current) / 100) / 10);
       }
-    }, 500);
+    }, 100);
 
     return () => clearInterval(interval);
   }, [active, resetKey]);
