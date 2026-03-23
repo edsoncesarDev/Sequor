@@ -29,13 +29,9 @@ public class RegisterProductionValidator : IRegisterProductionValidator
 
     public async Task<ResponseRegisteredProductionJson?> Validate(RequestSetProductionJson request)
     {
-        var emailError = ValidateEmail(request.Email);
-        if (emailError is not null)
-            return emailError;
-
-        var orderError = ValidateOrder(request.Order);
-        if (orderError is not null)
-            return orderError;
+        var inputError = ValidateEmail(request.Email) ?? ValidateOrder(request.Order);
+        if (inputError is not null)
+            return inputError;
 
         var user = await _userRepository.GetByEmail(request.Email);
         if (user is null)
@@ -45,19 +41,10 @@ public class RegisterProductionValidator : IRegisterProductionValidator
         if (order is null)
             return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.ORDER_NOT_REGISTERED);
 
-        var dateError = ValidateProductionDateTime(request, user);
-        if (dateError is not null)
-            return dateError;
-
-        var quantityError = await ValidateQuantity(request, order);
-        if (quantityError is not null)
-            return quantityError;
-
-        var materialError = ValidateMaterial(request, order);
-        if (materialError is not null)
-            return materialError;
-
-        return ValidateCycleTime(request, order);
+        return ValidateProductionDateTime(request, user)
+            ?? await ValidateQuantity(request, order)
+            ?? ValidateMaterial(request, order)
+            ?? ValidateCycleTime(request, order);
     }
 
     private static ResponseRegisteredProductionJson? ValidateEmail(string? email)
@@ -87,10 +74,9 @@ public class RegisterProductionValidator : IRegisterProductionValidator
         if (string.IsNullOrWhiteSpace(request.ProductionTime))
             return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.POINTING_TIME_EMPTY);
 
-        if (!DateTime.TryParse($"{request.ProductionDate} {request.ProductionTime}", out var productionDateTime))
-            return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.POINTING_DATA_INVALID);
-
-        if (productionDateTime < user.InitialDate || (user.EndDate.HasValue && productionDateTime > user.EndDate.Value))
+        if (!DateTime.TryParse($"{request.ProductionDate} {request.ProductionTime}", out var productionDateTime)
+            || productionDateTime < user.InitialDate
+            || (user.EndDate.HasValue && productionDateTime > user.EndDate.Value))
             return ResponseRegisteredProductionJson.Error(ResourceMessagesExceptions.POINTING_DATA_INVALID);
 
         return null;
