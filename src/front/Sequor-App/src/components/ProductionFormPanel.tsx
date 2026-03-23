@@ -146,11 +146,11 @@ const ProductionFormPanel = ({
             onChange={(e) => onQuantityInputChange(e.target.value)}
             onBlur={() => setQuantityTouched(true)}
             onInvalid={(e) => e.preventDefault()}
-            className={`${inputClass}${quantityTouched && !!selectedOrder && getQuantityError(quantityInput, selectedOrder.quantity) ? ' border-red-500' : ''}`}
+            className={`${inputClass}${quantityTouched && getQuantityError(quantityInput, selectedOrder?.quantity) ? ' border-red-500' : ''}`}
           />
         </div>
-        {quantityTouched && !!selectedOrder && getQuantityError(quantityInput, selectedOrder.quantity) && (
-          <ErrorMessage message={getQuantityError(quantityInput, selectedOrder.quantity)!} />
+        {quantityTouched && getQuantityError(quantityInput, selectedOrder?.quantity) && (
+          <ErrorMessage message={getQuantityError(quantityInput, selectedOrder?.quantity)!} />
         )}
       </div>
 
