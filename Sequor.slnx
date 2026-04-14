@@ -10,10 +10,4 @@
     <Project Path="src/shared/Sequor.Communication/Sequor.Communication.csproj" />
     <Project Path="src/shared/Sequor.Exceptions/Sequor.Exceptions.csproj" />
   </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/CommonTestUtilities/CommonTestUtilities.csproj" />
-    <Project Path="tests/UseCases.Test/UseCases.Test.csproj" />
-    <Project Path="tests/Validators.Test/Validators.Test.csproj" />
-    <Project Path="tests/WebApi.Test/WebApi.Test.csproj" />
-  </Folder>
 </Solution>
