@@ -54,7 +54,7 @@ src/
     Sequor.Exceptions     → Mensagens de exceção
   front/
     Sequor-App            → Aplicação React (Vite + Tailwind CSS)
-tests/                    → Testes unitários e de integração
+
 ```
 
 ## Como executar
