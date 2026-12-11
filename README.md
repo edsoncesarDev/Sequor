@@ -61,7 +61,7 @@ src/
 
 **Backend**
 
-1. Configure as variáveis do container SQL Server em `appsettings.json` (seção `DockerSqlServer`).
+1. Defina a senha do SQL Server fora do código, pelas variáveis de ambiente `DockerSqlServer__Password` e `ConnectionStrings__Connection` (a conexão completa, com a mesma senha). Os demais ajustes do container ficam em `appsettings.Development.json`.
 2. Execute a API — o container do SQL Server e as migrações são aplicados automaticamente na inicialização.
 3. Acesse a documentação via Swagger em `/swagger`.
 
